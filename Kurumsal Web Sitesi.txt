@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>MindBridge | Profesyonel Online Psikolojik Danışmanlık</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Uzman psikologlarla online terapi. Güvenli, gizli ve etkili psikolojik destek.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;transition:all 0.3s ease}
+
+/* HEADER & NAVIGATION */
+header{
+  background:#fff;
+  padding:1rem 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+}
+.logo{font-size:1.8rem;font-weight:700;color:#0f4c75}
+nav{display:flex;gap:2rem}
+nav a{font-weight:500;color:#374151;transition:color 0.3s}
+nav a:hover{color:#0f4c75}
+.cta-btn{background:#0f4c75;color:#fff;padding:0.75rem 1.5rem;border-radius:25px;font-weight:600}
+.cta-btn:hover{background:#3282b8;transform:translateY(-2px)}
+
+/* AUTH BUTTONS */
+.auth-buttons{display:flex;gap:0.5rem}
+.login-btn,.register-btn{padding:0.5rem 1rem;border-radius:20px;font-weight:500;font-size:0.9rem}
+.login-btn{background:transparent;color:#0f4c75;border:1px solid #0f4c75}
+.login-btn:hover{background:#0f4c75;color:#fff}
+.register-btn{background:#0f4c75;color:#fff}
+.register-btn:hover{background:#3282b8}
+
+/* TESTIMONIAL ACTIONS */
+.testimonial-actions{display:flex;gap:1rem;margin-top:1rem}
+.like-btn,.reply-btn{padding:0.5rem 1rem;border:none;border-radius:20px;font-size:0.9rem;cursor:pointer}
+.like-btn{background:#f0f0f0;color:#333}
+.like-btn:hover{background:#ff6b6b;color:#fff}
+.reply-btn{background:#e0e0e0;color:#333}
+.reply-btn:hover{background:#0f4c75;color:#fff}
+
+/* MOBILE MENU */
+.hamburger{display:none;flex-direction:column;cursor:pointer}
+.hamburger span{width:25px;height:3px;background:#374151;margin:3px 0;transition:0.3s}
+
+/* HERO SECTION */
+.hero{
+  background:linear-gradient(135deg,#0f4c75 0%,#3282b8 50%,#bbe1fa 100%);
+  color:#fff;
+  padding:8rem 5% 6rem;
+  margin-top:80px;
+  text-align:center;
+}
+.hero h1{font-size:3.5rem;margin-bottom:1.5rem;font-weight:700}
+.hero p{font-size:1.25rem;margin-bottom:2rem;opacity:0.95;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#fff;color:#0f4c75;padding:1rem 2rem;border-radius:30px;font-weight:600;font-size:1.1rem}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(15,76,117,0.3)}
+.btn-secondary{background:transparent;color:#fff;padding:1rem 2rem;border:2px solid #fff;border-radius:30px;font-weight:600}
+.btn-secondary:hover{background:#fff;color:#0f4c75}
+
+section{padding:5rem 5%}
+h2{text-align:center;margin-bottom:3rem;color:#1f2937;font-size:2.5rem;font-weight:700}
+
+/* PRICING TABLE */
+.pricing{background:#f8fafc}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.pricing-card{
+  background:#fff;
+  border-radius:20px;
+  padding:2.5rem 2rem;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  border:2px solid transparent;
+  transition:all 0.3s ease;
+  position:relative
+}
+.pricing-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(0,0,0,0.15)}
+.pricing-card h3{font-size:1.5rem;margin-bottom:0.5rem;color:#1f2937}
+.price{font-size:2.5rem;font-weight:700;color:#0f4c75;margin-bottom:1.5rem}
+.pricing-card ul{list-style:none;margin-bottom:2rem}
+.pricing-card li{padding:0.5rem 0;color:#6b7280}
+.pricing-card li:before{content:'✓';color:#10b981;font-weight:bold;margin-right:0.5rem}
+.pricing-btn{background:#0f4c75;color:#fff;padding:1rem 2rem;border-radius:25px;font-weight:600;width:100%}
+.pricing-btn:hover{background:#3282b8}
+.popular{border-color:#0f4c75;transform:scale(1.05)}
+.popular:before{content:'En Popüler';position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#0f4c75;color:#fff;padding:0.5rem 1.5rem;border-radius:20px;font-size:0.9rem;font-weight:600}
+
+/* TEAM SECTION */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1000px;margin:0 auto}
+.team-card{
+  background:#fff;
+  border-radius:15px;
+  padding:2rem;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  transition:transform 0.3s ease
+}
+.team-card:hover{transform:translateY(-5px)}
+.team-card img{
+  width:120px;height:120px;border-radius:50%;
+  object-fit:cover;margin-bottom:1rem;
+  border:4px solid #e5e7eb
+}
+.team-card h3{color:#1f2937;margin-bottom:0.5rem}
+.team-card .specialty{color:#0f4c75;font-weight:600;margin-bottom:1rem}
+.team-card .contact{color:#6b7280;font-size:0.9rem}
+
+/* TESTIMONIALS */
+.testimonials{background:#f8fafc}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.testimonial{
+  background:#fff;
+  padding:2rem;
+  border-radius:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  border-left:4px solid #0f4c75
+}
+.testimonial-header{display:flex;align-items:center;margin-bottom:1rem}
+.testimonial-avatar{width:50px;height:50px;border-radius:50%;background:#e5e7eb;margin-right:1rem}
+.testimonial-name{font-weight:600;color:#1f2937}
+.stars{color:#fbbf24;margin-bottom:1rem}
+.testimonial-text{color:#6b7280;font-style:italic;line-height:1.6}
+
+/* CONTACT FORM */
+.contact{background:#f8fafc}
+.form-container{max-width:600px;margin:0 auto;background:#fff;padding:3rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;margin-bottom:0.5rem;color:#374151;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;
+  padding:1rem;
+  border:2px solid #e5e7eb;
+  border-radius:10px;
+  font-size:1rem;
+  transition:border-color 0.3s
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  outline:none;
+  border-color:#0f4c75
+}
+.submit-btn{background:#0f4c75;color:#fff;padding:1rem 2rem;border-radius:10px;font-weight:600;width:100%}
+.submit-btn:hover{background:#3282b8}
+
+/* FAT FOOTER */
+footer{
+  background:#1f2937;
+  color:#fff;
+  padding:4rem 5% 2rem
+}
+.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem;max-width:1200px;margin:0 auto}
+.footer-section h3{margin-bottom:1.5rem;color:#fff;font-size:1.2rem}
+.footer-section ul{list-style:none}
+.footer-section li{margin-bottom:0.5rem}
+.footer-section a{color:#9ca3af;transition:color 0.3s}
+.footer-section a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #374151;margin-top:3rem;padding-top:2rem;text-align:center;color:#9ca3af}
+.social-links{display:flex;gap:1rem;justify-content:center;margin-top:1rem}
+.social-links a{display:inline-block;width:40px;height:40px;background:#374151;border-radius:50%;text-align:center;line-height:40px;color:#fff;transition:background 0.3s}
+.social-links a:hover{background:#0f4c75}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .hamburger{display:flex}
+  nav{display:none}
+  .auth-buttons{display:none}
+  .cta-btn{display:none}
+  .hero h1{font-size:2.5rem}
+  .hero{padding:6rem 5% 4rem}
+  section{padding:3rem 5%}
+  .hero-cta{flex-direction:column;align-items:center}
+  .pricing-grid,.team-grid,.testimonial-grid{grid-template-columns:1fr}
+  .popular{transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER & GLOBAL NAVIGATION -->
+<header>
+  <div class="logo">MindBridge</div>
+  <nav>
+    <a href="#home">Ana Sayfa</a>
+    <a href="#pricing">Hizmetler</a>
+    <a href="#team">Psikologlarımız</a>
+    <a href="#testimonials">Referanslar</a>
+    <a href="#team">İletişim</a>
+  </nav>
+  <div class="auth-buttons">
+    <button class="login-btn" onclick="openLogin()">Giriş Yap</button>
+    <button class="register-btn" onclick="openRegister()">Kayıt Ol</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <h1>Profesyonel Psikolojik Destek</h1>
+  <p>Uzman psikologlarımızla güvenli, gizli ve etkili online terapi seansları. Yaşam kalitenizi artırmak için buradayız.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.querySelector('#pricing').scrollIntoView({behavior:'smooth'})">Paketleri İncele</button>
+    <button class="btn-secondary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Randevu Al</button>
+  </div>
+</section>
+
+<!-- PRICING TABLE -->
+<section id="pricing" class="pricing">
+  <h2>Hizmet Paketlerimiz</h2>
+  <div class="pricing-grid">
+    
+    <div class="pricing-card">
+      <h3>Keşif</h3>
+      <div class="price">Ücretsiz</div>
+      <ul>
+        <li>15 dakika ön görüşme</li>
+        <li>Uzman eşleştirme</li>
+        <li>Gizlilik garantisi</li>
+        <li>Terapi planı önerisi</li>
+      </ul>
+      <button class="pricing-btn" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Başla</button>
+    </div>
+    
+    <div class="pricing-card popular">
+      <h3>Profesyonel</h3>
+      <div class="price">2.500₺<span style="font-size:1rem;color:#6b7280">/5 seans</span></div>
+      <ul>
+        <li>45 dakika bireysel seanslar</li>
+        <li>Haftalık düzenli görüşmeler</li>
+        <li>Mesajlaşma desteği</li>
+        <li>İlerleme takibi</li>
+        <li>Kişisel terapi planı</li>
+      </ul>
+      <button class="pricing-btn" onclick="openPayment('Profesyonel', 2500)">Seç</button>
+    </div>
+    
+    <div class="pricing-card">
+      <h3>Premium</h3>
+      <div class="price">4.800₺<span style="font-size:1rem;color:#6b7280">/10 seans</span></div>
+      <ul>
+        <li>Sınırsız mesajlaşma</li>
+        <li>Öncelikli randevu sistemi</li>
+        <li>Detaylı ilerleme raporları</li>
+        <li>7/24 acil destek hattı</li>
+        <li>Çift/aile terapisi seçeneği</li>
+      </ul>
+      <button class="pricing-btn" onclick="openPayment('Premium', 4800)">Seç</button>
+    </div>
+    
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section id="team">
+  <h2>Uzman Psikolog Kadromuz</h2>
+  <div class="team-grid">
+    
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Ayşe Kara">
+      <h3>Dr. Psk. Ayşe Kara</h3>
+      <div class="specialty">Anksiyete & Depresyon Uzmanı</div>
+      <p class="contact">8 yıl deneyim<br>📧 ayse@mindbridge.com</p>
+    </div>
+    
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Dr. Ahmet Yılmaz">
+      <h3>Dr. Psk. Ahmet Yılmaz</h3>
+      <div class="specialty">Çift & Aile Terapisti</div>
+      <p class="contact">12 yıl deneyim<br>📧 ahmet@mindbridge.com</p>
+    </div>
+    
+    <div class="team-card">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dr. Zeynep Demir">
+      <h3>Dr. Psk. Zeynep Demir</h3>
+      <div class="specialty">Travma & EMDR Uzmanı</div>
+      <p class="contact">9 yıl deneyim<br>📧 zeynep@mindbridge.com</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <h2>Danışan Görüşleri</h2>
+  <div class="testimonial-grid">
+    
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar"></div>
+        <div class="testimonial-name">Elif K.</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Uzun süredir anksiyete sorunlarım vardı. Dr. Ayşe ile yaptığımız seanslar sayesinde kendimi çok daha iyi hissediyorum. Profesyonel yaklaşımı ve samimi iletişimi için teşekkürler."</p>
+      <div class="testimonial-actions">
+        <button class="like-btn" onclick="likeComment(this)">❤️ <span>18</span></button>
+        <button class="reply-btn" onclick="showReplyForm(this)">Yanıtla</button>
+      </div>
+      <div class="reply-form" style="display:none;margin-top:1rem">
+        <textarea placeholder="Yanıtınızı yazın..." style="width:100%;padding:0.5rem;border:1px solid #ddd;border-radius:5px;margin-bottom:0.5rem"></textarea>
+        <button onclick="addReply(this)" style="background:#0f4c75;color:#fff;padding:0.5rem 1rem;border:none;border-radius:5px">Gönder</button>
+      </div>
+    </div>
+    
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar"></div>
+        <div class="testimonial-name">Mert A.</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Evlilik sorunlarımız için Dr. Ahmet'e başvurduk. Çift terapisi seansları ilişkimizi kurtardı. Online platform çok kullanışlı ve güvenli."</p>
+      <div class="testimonial-actions">
+        <button class="like-btn" onclick="likeComment(this)">❤️ <span>24</span></button>
+        <button class="reply-btn" onclick="showReplyForm(this)">Yanıtla</button>
+      </div>
+      <div class="reply-form" style="display:none;margin-top:1rem">
+        <textarea placeholder="Yanıtınızı yazın..." style="width:100%;padding:0.5rem;border:1px solid #ddd;border-radius:5px;margin-bottom:0.5rem"></textarea>
+        <button onclick="addReply(this)" style="background:#0f4c75;color:#fff;padding:0.5rem 1rem;border:none;border-radius:5px">Gönder</button>
+      </div>
+    </div>
+    
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar"></div>
+        <div class="testimonial-name">Selin T.</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Travma sonrası yaşadığım zorluklar için EMDR terapisi aldım. Dr. Zeynep'in uzmanlığı sayesinde hayatıma geri dönebildim. Herkese tavsiye ederim."</p>
+      <div class="testimonial-actions">
+        <button class="like-btn" onclick="likeComment(this)">❤️ <span>31</span></button>
+        <button class="reply-btn" onclick="showReplyForm(this)">Yanıtla</button>
+      </div>
+      <div class="reply-form" style="display:none;margin-top:1rem">
+        <textarea placeholder="Yanıtınızı yazın..." style="width:100%;padding:0.5rem;border:1px solid #ddd;border-radius:5px;margin-bottom:0.5rem"></textarea>
+        <button onclick="addReply(this)" style="background:#0f4c75;color:#fff;padding:0.5rem 1rem;border:none;border-radius:5px">Gönder</button>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="contact">
+  <h2>Randevu Oluşturun</h2>
+  <div class="form-container">
+    <form onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label for="name">Ad Soyad *</label>
+        <input type="text" id="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">E-posta *</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Telefon *</label>
+        <input type="tel" id="phone" required>
+      </div>
+      <div class="form-group">
+        <label for="age">Yaş</label>
+        <input type="number" id="age" min="18" max="80">
+      </div>
+      <div class="form-group">
+        <label for="service">Hizmet Türü</label>
+        <select id="service">
+          <option value="">Seçiniz</option>
+          <option value="individual">Bireysel Terapi</option>
+          <option value="couple">Çift Terapisi</option>
+          <option value="family">Aile Terapisi</option>
+          <option value="consultation">Ücretsiz Görüşme</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Mesajınız</label>
+        <textarea id="message" rows="4" placeholder="Durumunuz hakkında kısa bilgi verebilirsiniz (isteğe bağlı)"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Randevu Talebi Gönder</button>
+    </form>
+  </div>
+</section>
+
+<!-- FAT FOOTER -->
+<footer>
+  <div class="footer-content">
+    
+    <div class="footer-section">
+      <h3>MindBridge</h3>
+      <p>Profesyonel online psikolojik danışmanlık hizmetleri. Uzman psikologlarımızla güvenli ve etkili terapi seansları.</p>
+      <div class="social-links">
+        <a href="#">f</a>
+        <a href="#">t</a>
+        <a href="#">i</a>
+        <a href="#">l</a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Hizmetler</h3>
+      <ul>
+        <li><a href="#">Bireysel Terapi</a></li>
+        <li><a href="#">Çift Terapisi</a></li>
+        <li><a href="#">Aile Terapisi</a></li>
+        <li><a href="#">Grup Terapisi</a></li>
+        <li><a href="#">EMDR Terapisi</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Uzmanlar</h3>
+      <ul>
+        <li><a href="#">Dr. Ayşe Kara</a></li>
+        <li><a href="#">Dr. Ahmet Yılmaz</a></li>
+        <li><a href="#">Dr. Zeynep Demir</a></li>
+        <li><a href="#">Tüm Uzmanlar</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>İletişim</h3>
+      <ul>
+        <li>📧 info@mindbridge.com</li>
+        <li>📞 +90 212 555 0123</li>
+        <li>📍 İstanbul, Türkiye</li>
+        <li><a href="#">Gizlilik Politikası</a></li>
+        <li><a href="#">Kullanım Şartları</a></li>
+      </ul>
+    </div>
+    
+  </div>
+  
+  <div class="footer-bottom">
+    <p>&copy; 2024 MindBridge. Tüm hakları saklıdır. | Profesyonel Psikolojik Danışmanlık</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle
+function toggleMenu() {
+  const nav = document.querySelector('nav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// Login modal
+function openLogin() {
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:2000';
+  modal.innerHTML = `
+    <div style="background:#fff;padding:2rem;border-radius:15px;width:90%;max-width:400px;position:relative">
+      <button onclick="this.parentElement.parentElement.remove()" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:1.5rem;cursor:pointer">&times;</button>
+      <h3 style="margin-bottom:1.5rem;color:#0f4c75">Giriş Yap</h3>
+      <input type="email" placeholder="E-posta" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <input type="password" placeholder="Şifre" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <button onclick="alert('Giriş başarılı!');this.parentElement.parentElement.remove()" style="width:100%;padding:0.8rem;background:#0f4c75;color:#fff;border:none;border-radius:8px;font-weight:600">Giriş Yap</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+// Register modal
+function openRegister() {
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:2000';
+  modal.innerHTML = `
+    <div style="background:#fff;padding:2rem;border-radius:15px;width:90%;max-width:400px;position:relative">
+      <button onclick="this.parentElement.parentElement.remove()" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:1.5rem;cursor:pointer">&times;</button>
+      <h3 style="margin-bottom:1.5rem;color:#0f4c75">Kayıt Ol</h3>
+      <input type="text" placeholder="Ad Soyad" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <input type="email" placeholder="E-posta" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <input type="tel" placeholder="Telefon" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <input type="password" placeholder="Şifre" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <button onclick="alert('Kayıt başarılı!');this.parentElement.parentElement.remove()" style="width:100%;padding:0.8rem;background:#0f4c75;color:#fff;border:none;border-radius:8px;font-weight:600">Kayıt Ol</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+// Payment modal
+function openPayment(packageName, price) {
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:2000';
+  modal.innerHTML = `
+    <div style="background:#fff;padding:2rem;border-radius:15px;width:90%;max-width:500px;position:relative">
+      <button onclick="this.parentElement.parentElement.remove()" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:1.5rem;cursor:pointer">&times;</button>
+      <h3 style="margin-bottom:1.5rem;color:#0f4c75">${packageName} Paketi - ${price}₺</h3>
+      <input type="text" placeholder="Kart Numarası" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <div style="display:flex;gap:1rem;margin-bottom:1rem">
+        <input type="text" placeholder="MM/YY" style="width:50%;padding:0.8rem;border:1px solid #ddd;border-radius:8px">
+        <input type="text" placeholder="CVV" style="width:50%;padding:0.8rem;border:1px solid #ddd;border-radius:8px">
+      </div>
+      <input type="text" placeholder="Kart Sahibi Adı" style="width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ddd;border-radius:8px">
+      <button onclick="alert('Ödeme başarılı! Paketiniz aktifleştirildi.');this.parentElement.parentElement.remove()" style="width:100%;padding:0.8rem;background:#0f4c75;color:#fff;border:none;border-radius:8px;font-weight:600">Ödemeyi Tamamla</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+// Like comment
+function likeComment(btn) {
+  const span = btn.querySelector('span');
+  const count = parseInt(span.textContent) + 1;
+  span.textContent = count;
+  btn.style.background = '#ff6b6b';
+  btn.style.color = '#fff';
+}
+
+// Show reply form
+function showReplyForm(btn) {
+  const form = btn.parentElement.nextElementSibling;
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+// Add reply
+function addReply(btn) {
+  const textarea = btn.previousElementSibling;
+  if (textarea.value.trim()) {
+    alert('Yanıtınız gönderildi!');
+    textarea.value = '';
+    btn.parentElement.style.display = 'none';
+  }
+}
+
+// Form submission
+function submitForm(event) {
+  event.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  
+  if (name && email && phone) {
+    alert(`✅ Randevu talebiniz alındı ${name}! En kısa sürede size dönüş yapacağız.`);
+    event.target.reset();
+  }
+}
+
+// Responsive navigation
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 768) {
+    document.querySelector('nav').style.display = 'flex';
+  } else {
+    document.querySelector('nav').style.display = 'none';
+  }
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>
